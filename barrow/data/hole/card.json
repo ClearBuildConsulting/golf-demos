@@ -1,0 +1,24 @@
+{
+ "source": "Barrow Golf Club course card page, page text. First column unlabelled; white per the club's hole-by-hole page. Red tee left off: its nine figures sum to 2914 against a printed OUT of 2941",
+ "source_url": "https://www.barrowgolfclub.co.uk/our-club/course-card/",
+ "checked": "2026-11-29",
+ "hole": "1",
+ "par": 4,
+ "stroke_index": {
+  "men": 11,
+  "ladies": 13
+ },
+ "tees": [
+  {
+   "name": "White",
+   "yards": 341,
+   "colour": "#e9e6dc"
+  },
+  {
+   "name": "Yellow",
+   "yards": 333,
+   "colour": "#d9a91c"
+  }
+ ],
+ "out_check": "front nine summed per tee and matched to the card's printed OUT: White 3231 = OUT 3231, Yellow 3129 = OUT 3129"
+}

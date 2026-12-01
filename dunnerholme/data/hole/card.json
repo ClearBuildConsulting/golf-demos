@@ -1,0 +1,29 @@
+{
+ "source": "Dunnerholme Golf Course scorecard image (uploaded Jan 2025) linked from the club's course card page; read from the image. Red yardages are the same for men and ladies; the card's men's red plays hole 1 as par 3, ladies' red as par 4",
+ "source_url": "https://dunnerholme.co.uk/golf/wp-content/uploads/2025/01/Scorecard-web-Checked.jpg",
+ "checked": "2026-11-29",
+ "hole": "1",
+ "par": 4,
+ "stroke_index": {
+  "men": 10,
+  "ladies": 12
+ },
+ "tees": [
+  {
+   "name": "White",
+   "yards": 299,
+   "colour": "#e9e6dc"
+  },
+  {
+   "name": "Yellow",
+   "yards": 287,
+   "colour": "#d9a91c"
+  },
+  {
+   "name": "Red",
+   "yards": 237,
+   "colour": "#b3261e"
+  }
+ ],
+ "out_check": "front nine summed per tee and matched to the card's printed OUT: White 2936 = OUT 2936, Yellow 2783 = OUT 2783, Red 2525 = OUT 2525"
+}

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dunnerholme Golf Course Hole 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<style>
+:root{
+  color-scheme:dark;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px); --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
+  --ink:#f4f0e6; --ink-soft:rgba(244,240,230,.72); --ink-faint:rgba(244,240,230,.46);
+  --glass:rgba(13,20,16,.5); --glass-strong:rgba(11,17,14,.72); --line:rgba(244,240,230,.16);
+  --gold:#e2bd6b; --gold-deep:#b98f3c; --shadow:0 18px 50px rgba(0,0,0,.35);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,-apple-system,Segoe UI,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0c120f;color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas#view:active{cursor:grabbing}
+.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,10,8,.42) 0%,rgba(6,10,8,0) 22%,rgba(6,10,8,0) 66%,rgba(6,10,8,.5) 100%)}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:var(--shadow)}
+
+.brand{position:fixed;left:calc(clamp(16px,3vw,40px) + var(--sal));top:calc(clamp(16px,3vh,34px) + var(--sat));pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.brand .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.brand h1{font-family:var(--serif);font-weight:600;font-size:clamp(46px,7vw,84px);line-height:.92;margin:8px 0 6px;letter-spacing:-.01em}
+.brand .sub{font-size:14px;color:var(--ink-soft);letter-spacing:.04em}
+.brand .sub b{color:var(--ink);font-weight:600}
+
+.card{position:fixed;right:calc(clamp(16px,2.4vw,32px) + var(--sar));top:calc(clamp(16px,3vh,34px) + var(--sat));width:min(330px,calc(100vw - 32px));border-radius:18px;padding:18px 18px 16px;max-height:calc(100vh - 210px);overflow:auto;scrollbar-width:thin}
+.card h2{font-family:var(--serif);font-weight:600;font-size:25px;margin:0 0 2px}
+.card .lede{font-size:12px;color:var(--ink-faint);margin:0 0 14px;line-height:1.45}
+.tees{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.tee{border:1px solid var(--line);border-radius:12px;padding:9px 8px 8px;text-align:center}
+.tee .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.tee .lab{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.tee .val{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.05;margin-top:3px}
+.tee .val small{font-family:var(--sans);font-size:10.5px;color:var(--ink-faint);font-weight:500;margin-left:3px}
+.rows{display:grid;gap:11px;margin:0;padding:0;list-style:none}
+.rows li{display:grid;grid-template-columns:74px 1fr;gap:10px;font-size:12.6px;line-height:1.45;color:var(--ink-soft)}
+.rows li span:first-child{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding-top:2px;font-weight:600}
+.rows li b{color:var(--ink);font-weight:600}
+.profile{margin:14px 0 4px}
+.profile svg{width:100%;height:64px;display:block}
+.profile .cap{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.slot{margin-top:12px;border:1px dashed rgba(226,189,107,.45);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--ink-soft);line-height:1.45}
+.slot b{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.cta{margin-top:12px;display:block;width:100%;border:0;border-radius:12px;padding:12px 14px;background:linear-gradient(180deg,var(--gold),var(--gold-deep));color:#17130a;font-family:var(--sans);font-weight:700;font-size:13.5px;letter-spacing:.03em;cursor:pointer}
+.fine{font-size:10.5px;color:var(--ink-faint);line-height:1.5;margin:12px 0 0}
+.card-toggle{display:none}
+
+.dock{position:fixed;left:50%;bottom:calc(clamp(12px,2.6vh,28px) + var(--sab));transform:translateX(-50%);width:min(860px,calc(100vw - 32px - var(--sal) - var(--sar)));border-radius:20px;padding:14px 16px 12px}
+.readout{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.readout .big{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1}
+.readout .big small{font-family:var(--sans);font-size:12px;color:var(--ink-soft);font-weight:500;margin-left:6px;letter-spacing:.02em}
+.readout .side{font-size:12px;color:var(--ink-soft);text-align:right}
+.scrub{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+.play{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(244,240,230,.1);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.play:hover{background:rgba(244,240,230,.18)}
+.play svg{width:16px;height:16px;fill:currentColor}
+.track{position:relative}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold) var(--fill,0%),rgba(244,240,230,.22) var(--fill,0%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(244,240,230,.22)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--gold)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--gold);margin-top:-7px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--ink);border:3px solid var(--gold)}
+.ends{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-top:-2px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(0,0,0,.18)}
+.seg button,.chip{border:0;background:transparent;color:var(--ink-soft);font-family:var(--sans);font-size:12px;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer;letter-spacing:.02em}
+.seg button[aria-pressed=true]{background:var(--ink);color:#141a16}
+.chip{border:1px solid var(--line)}
+.chip[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:rgba(226,189,107,.1)}
+.sun{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:12px;color:var(--ink-soft);min-width:230px;flex:1 1 230px;max-width:320px}
+.sun input{flex:1}
+.sun output{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600;min-width:42px;text-align:right}
+
+.labels{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.brand{z-index:2}.card,.dock{z-index:3}.hint{z-index:2}
+.demo-tag{display:inline-block;margin-top:10px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink);background:rgba(13,20,16,.55);border:1px solid var(--line);border-radius:999px;padding:5px 10px;text-shadow:none}
+.label{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;font-size:11.5px;font-weight:600;padding:6px 10px 6px;border-radius:999px;background:var(--glass-strong);border:1px solid var(--line);transition:opacity .25s;will-change:transform}
+.label::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:16px;background:linear-gradient(var(--ink-soft),transparent)}
+.label i{font-style:normal;color:var(--gold);margin-right:6px}
+.label.measure{background:var(--gold);color:#17130a;border-color:transparent}
+.label.measure i{color:#17130a}
+.credits{position:fixed;left:calc(clamp(16px,3vw,40px) + var(--sal));bottom:calc(8px + var(--sab));font-size:9.5px;color:rgba(244,240,230,.4);max-width:calc(50vw - 480px);line-height:1.4;pointer-events:none}
+.attrib{margin-top:3px;color:rgba(244,240,230,.55)}
+.hint{position:fixed;left:50%;top:calc(clamp(16px,3vh,34px) + var(--sat));transform:translateX(-50%);font-size:12px;color:var(--ink-soft);padding:8px 14px;border-radius:999px;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+
+.loader{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#1a2a20 0%,#0b110e 70%);z-index:10;transition:opacity .9s ease}
+.loader.done{opacity:0;pointer-events:none}
+.loader .box{text-align:center;max-width:420px;padding:24px}
+.loader .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.loader h1{font-family:var(--serif);font-weight:600;font-size:64px;margin:10px 0 18px;line-height:.95}
+.loader .bar{height:2px;background:rgba(244,240,230,.14);border-radius:2px;overflow:hidden}
+.loader .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
+.loader p{font-size:12.5px;color:var(--ink-soft);margin:14px 0 0;min-height:1.4em}
+.loader .err{color:#ffb4a8}
+
+@media (max-width:900px){
+  .card{top:auto;right:calc(16px + var(--sar));left:calc(16px + var(--sal));bottom:calc(212px + var(--sab));width:auto;max-height:46vh;display:none}
+  .card.open{display:block}
+  .card-toggle{display:inline-block}
+  .credits{max-width:none;right:calc(16px + var(--sar));bottom:calc(2px + var(--sab));font-size:8px}
+  #credits{display:none}
+  .hint{display:none}
+  .readout .big{font-size:24px}
+  .sun{min-width:100%;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.loader,.label,.hint{transition:none}}
+.demo-note{margin-top:3px;color:rgba(244,240,230,.78);font-size:10px}
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div class="shade"></div>
+
+<header class="brand">
+  <div class="eyebrow" id="club">Dunnerholme Golf Course</div>
+  <h1 id="title">Hole 1</h1>
+  <div class="sub" id="sub"></div>
+  <div class="demo-tag">Concept demo · not affiliated with the club</div>
+</header>
+
+<div class="hint glass" id="hint">Drag to look around · scroll or press play to walk the hole · click the ground to measure</div>
+
+<aside class="card glass" id="card" aria-label="Hole notes">
+  <h2>Hole notes</h2>
+  <p class="lede">Measured from the 1 m national terrain survey and open mapping.</p>
+  <div class="tees" id="tees"></div>
+  <ul class="rows" id="rows"></ul>
+  <div class="profile">
+    <svg id="profile" viewBox="0 0 300 64" preserveAspectRatio="none" role="img" aria-label="Elevation profile from tee to green"></svg>
+    <div class="cap"><span>Tee</span><span id="profcap"></span><span>Green</span></div>
+  </div>
+  <div class="slot"><b>Professional's tip</b>Space reserved for the club professional's advice on playing this hole.</div>
+  <div class="slot"><b>Hole partner</b>Space reserved for a hole sponsor, with a link to their site.</div>
+  <button class="cta" type="button" id="cta">Book a tee time</button>
+  <p class="fine" id="fine"></p>
+</aside>
+
+<div class="labels" id="labels"></div>
+
+<section class="dock glass" aria-label="Walkthrough controls">
+  <div class="readout">
+    <div class="big"><span id="toPin">0</span><small>yards to the pin</small></div>
+    <div class="side" id="side"></div>
+  </div>
+  <div class="scrub">
+    <button class="play" id="play" type="button" aria-label="Play the hole"><svg viewBox="0 0 16 16" id="playIcon"><path d="M4 2.5v11l9-5.5z"/></svg></button>
+    <div class="track">
+      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Position along the hole">
+      <div class="ends"><span>Tee</span><span>Green</span></div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="View">
+      <button type="button" data-mode="walk" aria-pressed="true">Walk</button>
+      <button type="button" data-mode="drone" aria-pressed="false">Fly</button>
+      <button type="button" data-mode="overview" aria-pressed="false">Overview</button>
+    </div>
+    <button class="chip" type="button" id="tContours" aria-pressed="false">Contours</button>
+    <button class="chip" type="button" id="tLabels" aria-pressed="true">Distances</button>
+    <button class="chip card-toggle" type="button" id="tCard" aria-pressed="false">Hole notes</button>
+    <label class="sun"><span>Light</span><input type="range" id="sun" min="300" max="1305" step="5" value="1175" aria-label="Time of day"><output id="sunOut">19:35</output></label>
+  </div>
+</section>
+
+<div class="credits"><div id="credits"></div><div class="demo-note" id="demonote">Demo built from open data. Hole 1 layout to be confirmed by the club; features may be out of date.</div><div class="attrib" id="attrib">Map data &copy; OpenStreetMap contributors, ODbL. Contains Environment Agency information &copy; Environment Agency copyright and/or database right, Open Government Licence.</div></div>
+
+<div class="loader" id="loader"><div class="box">
+  <div class="eyebrow" id="lclub">Dunnerholme Golf Course</div>
+  <h1 id="ltitle">Hole 1</h1>
+  <div class="demo-tag" style="margin:0 0 18px">Concept demo · not affiliated with the club</div>
+  <div class="demo-tag" style="margin:0 0 12px">Demo built from open data. Hole 1 layout to be confirmed by the club; features may be out of date.</div>
+  <div class="bar"><i id="bar"></i></div>
+  <p id="status">Loading the terrain survey</p>
+</div></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+ "source": "Bentham Golf Club scorecard PDF dated 14 Feb 2024, linked from the club's course overview page (club site now benthamgolfcourse.co.uk); text layer",
+ "source_url": "https://www.benthamgolfcourse.co.uk/wp-content/uploads/2024/02/BGC-Score-Card-14-02-24.pdf",
+ "checked": "2026-11-29",
+ "hole": "1",
+ "par": 4,
+ "stroke_index": {
+  "men": 5,
+  "ladies": 5
+ },
+ "tees": [
+  {
+   "name": "White",
+   "yards": 387,
+   "colour": "#e9e6dc"
+  },
+  {
+   "name": "Yellow",
+   "yards": 377,
+   "colour": "#d9a91c"
+  },
+  {
+   "name": "Red",
+   "yards": 373,
+   "colour": "#b3261e"
+  }
+ ],
+ "out_check": "front nine summed per tee and matched to the card's printed OUT: White 3094 = OUT 3094, Yellow 2922 = OUT 2922, Red 2776 = OUT 2776"
+}

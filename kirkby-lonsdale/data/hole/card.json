@@ -1,0 +1,29 @@
+{
+ "source": "Kirkby Lonsdale Golf Club scorecard image (uploaded April 2026) linked from the club's course page; main 18-hole course; read from the image",
+ "source_url": "https://kirkbylonsdalegolfclub.com/wp-content/uploads/2026/04/Scorecard.jpg",
+ "checked": "2026-11-29",
+ "hole": "1",
+ "par": 4,
+ "stroke_index": {
+  "men": 13,
+  "ladies": 13
+ },
+ "tees": [
+  {
+   "name": "White",
+   "yards": 340,
+   "colour": "#e9e6dc"
+  },
+  {
+   "name": "Yellow",
+   "yards": 333,
+   "colour": "#d9a91c"
+  },
+  {
+   "name": "Red",
+   "yards": 323,
+   "colour": "#b3261e"
+  }
+ ],
+ "out_check": "front nine summed per tee and matched to the card's printed OUT: White 3249 = OUT 3249, Yellow 3136 = OUT 3136, Red 2766 = OUT 2766"
+}

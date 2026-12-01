@@ -1,0 +1,29 @@
+{
+ "source": "Sedbergh Golf Club Score Card 2025 PDF (rating to be confirmed), linked from the club's scorecard page; text layer",
+ "source_url": "https://cdn.prod.website-files.com/5dbf2fb94f3e3563ab033518/67bb511f0b9ce93d490e0740_Sedbergh%20Golf%20Club%20-%20Score%20Card%202025_rating_tbc.pdf",
+ "checked": "2026-11-29",
+ "hole": "1",
+ "par": 4,
+ "stroke_index": {
+  "men": 17,
+  "ladies": 11
+ },
+ "tees": [
+  {
+   "name": "White",
+   "yards": 260,
+   "colour": "#e9e6dc"
+  },
+  {
+   "name": "Yellow",
+   "yards": 253,
+   "colour": "#d9a91c"
+  },
+  {
+   "name": "Red",
+   "yards": 251,
+   "colour": "#b3261e"
+  }
+ ],
+ "out_check": "front nine summed per tee and matched to the card's printed OUT: White 2903 = OUT 2903, Yellow 2716 = OUT 2716, Red 2441 = OUT 2441"
+}

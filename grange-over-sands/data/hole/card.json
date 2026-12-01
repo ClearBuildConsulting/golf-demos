@@ -1,0 +1,29 @@
+{
+ "source": "Grange-over-Sands Golf Club course info and scorecard page (standard card, not the alternate nines), page text",
+ "source_url": "https://www.grangegolfclub.co.uk/course-infoscorecard",
+ "checked": "2026-11-29",
+ "hole": "1",
+ "par": 4,
+ "stroke_index": {
+  "men": 12,
+  "ladies": 10
+ },
+ "tees": [
+  {
+   "name": "White",
+   "yards": 320,
+   "colour": "#e9e6dc"
+  },
+  {
+   "name": "Yellow",
+   "yards": 319,
+   "colour": "#d9a91c"
+  },
+  {
+   "name": "Red",
+   "yards": 308,
+   "colour": "#b3261e"
+  }
+ ],
+ "out_check": "front nine summed per tee and matched to the card's printed OUT: White 2909 = OUT 2909, Yellow 2808 = OUT 2808, Red 2602 = OUT 2602"
+}
